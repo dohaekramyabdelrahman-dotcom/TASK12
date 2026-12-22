@@ -1,0 +1,107 @@
+﻿@{
+    var useSidebar = ViewData["UseSidebar"] as bool? ?? false;
+    var activePage = ViewData["ActivePage"] as string ?? "";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ToDoListApp</title>
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="todo-body">
+
+    @if (!useSidebar)
+    {
+        <header class="top-navbar">
+            <a class="brand-mark"
+               asp-area="User"
+               asp-controller="Home"
+               asp-action="Index">
+                <span class="brand-icon">T</span>
+                ToDoListApp
+            </a>
+
+            <nav class="top-nav-actions">
+                <a class="nav-link-btn @(activePage == "Home" ? "active" : "")"
+                   asp-area="User"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    Home
+                </a>
+
+                <a class="nav-link-btn @(activePage == "Task" ? "active" : "")"
+                   asp-area="User"
+                   asp-controller="TaskList"
+                   asp-action="Index">
+                    Tasks
+                </a>
+
+                <a class="role-pill"
+                   asp-area="Admin"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    Admin
+                </a>
+            </nav>
+        </header>
+
+        <main class="main-content home-main">
+            @RenderBody()
+        </main>
+    }
+    else
+    {
+        <div class="app-shell">
+
+            <aside class="side-navbar">
+                <a class="brand-mark sidebar-brand"
+                   asp-area="User"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    <span class="brand-icon">T</span>
+                    ToDoListApp
+                </a>
+
+                <span class="sidebar-caption">MENU</span>
+
+                <a class="side-link @(activePage == "Home" ? "active" : "")"
+                   asp-area="User"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    <span>⌂</span>
+                    Home
+                </a>
+
+                <a class="side-link @(activePage == "Task" ? "active" : "")"
+                   asp-area="User"
+                   asp-controller="TaskList"
+                   asp-action="Index">
+                    <span>▤</span>
+                    My Tasks
+                </a>
+
+                <a class="side-link"
+                   asp-area="User"
+                   asp-controller="TaskList"
+                   asp-action="Create">
+                    <span>＋</span>
+                    New Task
+                </a>
+            </aside>
+
+            <main class="main-content">
+                @RenderBody()
+            </main>
+
+        </div>
+    }
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+﻿@{
+    Layout = "~/Areas/User/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Home";
+    ViewData["UseSidebar"] = false;
+    ViewData["ActivePage"] = "Home";
+}
+
+<section class="hero-card">
+    <div class="hero-content">
+        <span class="eyebrow">WELCOME TO YOUR WORKSPACE</span>
+
+        <h1>
+            Make every day
+            <span>count.</span>
+        </h1>
+
+        <p>
+            Your day, organized in one calm space.
+            Track deadlines, attach files, and stay ahead
+            of everything you need to accomplish.
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn-accent"
+               asp-area="User"
+               asp-controller="TaskList"
+               asp-action="Index">
+                View Your Tasks
+            </a>
+
+            <a class="btn-secondary-dark"
+               asp-area="User"
+               asp-controller="TaskList"
+               asp-action="Create">
+                Create a Task
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-image-wrap">
+        <img class="hero-img"
+             src="/Images/hero-student.png"
+             alt="Student organizing tasks" />
+    </div>
+</section>
